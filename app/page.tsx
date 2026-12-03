@@ -62,9 +62,9 @@ export default function ContentsPage() {
           {meta.title}
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Built simply to make the Seventh Pay Commission&rsquo;s report easier to read. Every word
-          here is copied exactly from the PDF &mdash; nothing summarised, nothing reworded, nothing
-          left out. With thanks to all.
+          This web application was built to make the Seventh Pay Commission report easier to read
+          online, as an alternative to the original PDF. Every word, text and number has been copied
+          exactly from the source. It is intended for reading purposes only.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
