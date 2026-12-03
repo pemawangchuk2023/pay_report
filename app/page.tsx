@@ -62,8 +62,9 @@ export default function ContentsPage() {
           {meta.title}
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Submitted {meta.submitted}. The complete report as web pages: {chapters.length}{" "}
-          chapters and annexures, {tableCount} tables, {meta.pdfPages} pages of the original PDF.
+          Built simply to make the Seventh Pay Commission&rsquo;s report easier to read. Every word
+          here is copied exactly from the PDF &mdash; nothing summarised, nothing reworded, nothing
+          left out. With thanks to all.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
