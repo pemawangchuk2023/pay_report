@@ -1,0 +1,39 @@
+{
+  "ranOn": "2026-12-03",
+  "pdfPages": 76,
+  "bodyPages": 75,
+  "pagesWithFigureDifferences": 0,
+  "figuresMissing": 0,
+  "figuresExtra": 0,
+  "textProblems": 0,
+  "boldLeads": 30,
+  "boldProblems": 0,
+  "cellsExact": 4150,
+  "cellsJoined": 158,
+  "cellProblems": 0,
+  "modeDisagreements": 0,
+  "arithChecks": 121,
+  "arithFails": 0,
+  "tablesExtracted": 64,
+  "tablesTotal": 64,
+  "flaggedCount": 2,
+  "sourceNotes": [
+    {
+      "name": "Table 17: components against the stated total",
+      "detail": "The five components sum to 7660.5; the report prints 7,660.6 as the Total Annual Impact. The difference of 0.1 is in the published table, which the app reproduces as printed. It is not an extraction difference: both pdftotext passes read the same six figures."
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "label": "Figure 1",
+      "page": 15
+    },
+    {
+      "id": "figure-2",
+      "label": "Figure 2",
+      "page": 21
+    }
+  ],
+  "flagged": []
+}
