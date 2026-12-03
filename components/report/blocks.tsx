@@ -1,9 +1,8 @@
 import Image from "next/image";
 import { ExternalLinkIcon } from "lucide-react";
 import type { Block, Section } from "@/lib/report";
-import { figures, pdfLink, sectionLabel, sectionText, tableName, tables } from "@/lib/report";
+import { figures, pdfLink, sectionLabel, tableName, tables } from "@/lib/report";
 import { DataTable } from "@/components/report/data-table";
-import { CopyButton } from "@/components/report/copy-button";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -183,22 +182,15 @@ export function SectionView({
       className="scroll-mt-20 border-b border-dashed pb-2 last:border-b-0"
     >
       {label ? (
-        <div className="group/section mt-10 flex flex-wrap items-start justify-between gap-x-4 gap-y-1 first:mt-0">
+        <div className="mt-10 first:mt-0">
           <Heading
             className={cn(
-              "min-w-0 flex-1 scroll-mt-20 text-justify font-semibold tracking-tight",
+              "scroll-mt-20 text-justify font-semibold tracking-tight",
               heading === "h2" ? "text-xl sm:text-2xl" : "text-lg",
             )}
           >
             {label}
           </Heading>
-          <div className="flex items-center gap-1">
-            <CopyButton
-              text={sectionText(section)}
-              label="Copy section"
-              className="opacity-70 focus-visible:opacity-100 group-hover/section:opacity-100"
-            />
-          </div>
         </div>
       ) : null}
 
