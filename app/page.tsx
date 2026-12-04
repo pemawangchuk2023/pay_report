@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { ExternalLinkIcon, InfoIcon, ShieldCheckIcon, TableIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  ExternalLinkIcon,
+  InfoIcon,
+  ShieldCheckIcon,
+  TableIcon,
+} from "lucide-react";
 import {
   chapterLabel,
   chapters,
@@ -81,10 +87,13 @@ export default function ContentsPage() {
               to read online. Every word, text and number has been copied exactly from the original
               PDF, which remains the authoritative document.
             </p>
-            {/* The one instruction a reader should leave with, set apart so it
-                is not lost at the end of a paragraph. */}
-            <p className="border-t pt-2 text-sm font-medium text-foreground text-pretty">
-              Read it here &mdash; but for anything official, always go by the original PDF.
+            {/* The line a reader should leave with, set apart so it is not
+                lost at the end of a paragraph. */}
+            <p className="border-t pt-3">
+              <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3.5 py-1.5 text-sm font-semibold text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">
+                <BookOpenIcon className="size-4 shrink-0" aria-hidden />
+                It is for reading purposes only.
+              </span>
             </p>
           </div>
         </aside>
