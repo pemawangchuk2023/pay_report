@@ -393,6 +393,50 @@ for (const chapter of chapters) {
   }
 }
 
+// A cell of a table can also survive as a paragraph: pdftotext emits the grid
+// in its -table output and the same label again, on its own line, in -layout
+// output.  Such leftovers are long enough to pass isProseStart, so they are
+// dropped here instead -- a paragraph beside a table whose text is nothing but
+// that table's own cell text, one cell or several run together.
+const cellTexts = (id) => {
+  const t = tables[id];
+  if (!t) return [];
+  const out = [];
+  for (const row of t.head ?? []) for (const c of row) out.push(squash(c.v));
+  for (const row of t.rows ?? []) for (const c of row.cells ?? []) out.push(squash(c.v));
+  return out.filter(Boolean);
+};
+/**
+ * Whether text is one or more of these cells run together and nothing else,
+ * or the tail of a single cell that pdftotext wrapped over two lines.
+ */
+const isOnlyCells = (text, cells) => {
+  let rest = squash(text);
+  if (!rest) return false;
+  if (cells.some((c) => c.length > rest.length && c.includes(rest))) return true;
+  for (;;) {
+    const cell = cells
+      .filter((c) => rest === c || rest.startsWith(`${c} `))
+      .sort((a, b) => b.length - a.length)[0];
+    if (!cell) return false;
+    rest = rest.slice(cell.length).trim();
+    if (!rest) return true;
+  }
+};
+for (const chapter of chapters) {
+  for (const section of chapter.sections) {
+    const cells = section.blocks
+      .filter((b) => b.kind === 'table')
+      .flatMap((b) => cellTexts(b.id));
+    if (!cells.length) continue;
+    section.blocks = section.blocks.filter((b) => {
+      if (b.kind !== 'paragraph' || !isOnlyCells(b.text, cells)) return true;
+      flag(`PDF p.${b.page}`, 'table cell left in the prose, dropped', b.text);
+      return false;
+    });
+  }
+}
+
 const report = {
   meta: {
     title: 'REPORT OF THE SEVENTH PAY COMMISSION',

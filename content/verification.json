@@ -1,5 +1,5 @@
 {
-  "ranOn": "2026-12-03",
+  "ranOn": "2026-12-04",
   "pdfPages": 76,
   "bodyPages": 75,
   "pagesWithFigureDifferences": 0,
@@ -16,7 +16,7 @@
   "arithFails": 0,
   "tablesExtracted": 64,
   "tablesTotal": 64,
-  "flaggedCount": 2,
+  "flaggedCount": 5,
   "sourceNotes": [
     {
       "name": "Table 17: components against the stated total",
@@ -35,5 +35,21 @@
       "page": 21
     }
   ],
-  "flagged": []
+  "flagged": [
+    {
+      "where": "PDF p.37",
+      "what": "table cell left in the prose, dropped",
+      "detail": "General staff of the Parliamentary Secretariats"
+    },
+    {
+      "where": "PDF p.37",
+      "what": "table cell left in the prose, dropped",
+      "detail": "annual budget preparation and formulation"
+    },
+    {
+      "where": "PDF p.46",
+      "what": "table cell left in the prose, dropped",
+      "detail": "Others (Allowances Extended, FSE, PBI, RBP) Total Annual Impact"
+    }
+  ]
 }
