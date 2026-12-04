@@ -79,7 +79,12 @@ export default function ContentsPage() {
             <p className="text-justify text-sm leading-6 text-muted-foreground hyphens-auto">
               It was developed for personal use, to make the Seventh Pay Commission report easier
               to read online. Every word, text and number has been copied exactly from the original
-              PDF, which remains the authoritative document. It is for reading purposes only.
+              PDF, which remains the authoritative document.
+            </p>
+            {/* The one instruction a reader should leave with, set apart so it
+                is not lost at the end of a paragraph. */}
+            <p className="border-t pt-2 text-sm font-medium text-foreground text-pretty">
+              Read it here &mdash; but for anything official, always go by the original PDF.
             </p>
           </div>
         </aside>
