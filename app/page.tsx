@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLinkIcon, ShieldCheckIcon, TableIcon } from "lucide-react";
+import { ExternalLinkIcon, InfoIcon, ShieldCheckIcon, TableIcon } from "lucide-react";
 import {
   chapterLabel,
   chapters,
@@ -61,11 +61,28 @@ export default function ContentsPage() {
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
           {meta.title}
         </h1>
-        <p className="mt-3 text-muted-foreground">
-          This web application was built to make the Seventh Pay Commission report easier to read
-          online, as an alternative to the original PDF. Every word, text and number has been copied
-          exactly from the source. It is intended for reading purposes only.
-        </p>
+        {/* The one thing a reader should know before anything else: this is a
+            reading copy, not the Government's own publication. */}
+        <aside
+          aria-label="About this site"
+          className="mt-5 flex gap-3.5 rounded-lg border border-l-4 border-l-amber-500 bg-muted/40 p-4 sm:gap-4 sm:p-5"
+        >
+          <InfoIcon
+            className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400"
+            aria-hidden
+          />
+          <div className="min-w-0 space-y-2">
+            <p className="font-semibold tracking-tight text-pretty">
+              This web application is not official and has no link to the Royal Government of
+              Bhutan.
+            </p>
+            <p className="text-justify text-sm leading-6 text-muted-foreground hyphens-auto">
+              It was developed for personal use, to make the Seventh Pay Commission report easier
+              to read online. Every word, text and number has been copied exactly from the original
+              PDF, which remains the authoritative document. It is for reading purposes only.
+            </p>
+          </div>
+        </aside>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
             href={`/r/${chapters[0].slug}`}
